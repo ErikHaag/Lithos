@@ -1,4 +1,5 @@
-﻿using MonoMod.Utils;
+﻿using Lithos.Components;
+using MonoMod.Utils;
 using Quintessential;
 using Quintessential.Components;
 using System;

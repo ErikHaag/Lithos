@@ -1,9 +1,7 @@
 ﻿using Quintessential;
 using Quintessential.Components;
-using System;
-using System.Linq;
 
-namespace Lithos;
+namespace Lithos.Components;
 
 internal class MutableWheelComponent(Molecule held) : ISimStateComponent
 {

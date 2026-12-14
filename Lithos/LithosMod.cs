@@ -1,4 +1,5 @@
-﻿using Quintessential;
+﻿using Lithos.Components;
+using Quintessential;
 
 namespace Lithos;
 
@@ -24,11 +25,16 @@ public class LithosMod : QuintessentialMod, IDataMod {
         QApi.AddAtomType(Instance, Invisitite, "invisitite");
         // remove from the list, to prevent an undesirable gap.
         QApi.ModAtomTypes.Remove(Invisitite);
+
+        TipAdder.Register();
     }
     public override void LoadCompatContent() {
     }
     public override void FinaliseContent() { }
 
-    public override void PostLoad() { }
+    public override void PostLoad() {
+        LApi.LoadTipPuzzles();
+        LApi.PopulateTips();
+    }
 	public override void Unload() { }
 }

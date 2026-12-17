@@ -4,11 +4,10 @@ using Mono.Cecil.Cil;
 using MonoMod;
 using MonoMod.Cil;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 
 [MonoModPatch("SolutionEditorBase")]
-class patch_SolutionEditorBase
+internal class patch_SolutionEditorBase
 {
     [MonoModIgnore]
     [MonoModPublic]
@@ -74,7 +73,7 @@ class patch_SolutionEditorBase
         gremlin.Next.Operand = loopBody;
         gremlin.Goto((Instruction)gremlin.Next.Operand);
         Console.WriteLine("[Lithos] Ok.");
-        
+
         Console.WriteLine("[Lithos] Patching RenderPartBase.");
         gremlin.Index = 0;
         int ipsRef = -1;
@@ -144,7 +143,7 @@ class patch_SolutionEditorBase
         gremlin.Emit(OpCodes.Ldloc, ipsRef);
         gremlin.Emit(OpCodes.Callvirt, DWA);
         gremlin.Emit(OpCodes.Brtrue, ifEnd);
-        
+
         Console.WriteLine("[Lithos] Ok.");
     }
 
@@ -155,7 +154,7 @@ class patch_SolutionEditorBase
             return false;
         }
         Molecule m = wheel.LoadMolecule(((SolutionEditorBase)(object)this).GetSimulation().GetSimState(part));
-        Editor.RenderMolecule(m, ips.pos, new(0, 0), ips.rotation, 1f, 1f, 1f, false, ((SolutionEditorBase)(object)this));
+        Editor.RenderMolecule(m, ips.pos, new(0, 0), ips.rotation, 1f, 1f, 1f, false, (SolutionEditorBase)(object)this);
         return true;
     }
 }

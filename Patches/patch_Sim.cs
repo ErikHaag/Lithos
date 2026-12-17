@@ -151,9 +151,9 @@ class patch_Sim
         Part part = referred.part;
         if (LApi.AfterNativeRecipesHandlers.TryGetValue(part.GetType().Id, out var handlers))
         {
-            foreach (var handler in handlers.Values)
+            foreach (var handler in handlers)
             {
-                handler((Sim)(object)this, part, simState, isCycleStart);
+                handler.Item2((Sim)(object)this, part, simState, isCycleStart);
             }
         }
     }

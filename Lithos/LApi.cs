@@ -10,7 +10,7 @@ namespace Lithos;
 
 public static class LApi
 {
-    public static readonly OrderedDictionary<Identifier, Dictionary<Identifier, AfterNativeRecipesHandler>> AfterNativeRecipesHandlers = [];
+    public static readonly OrderedDictionary<Identifier, List<Tuple<Identifier, AfterNativeRecipesHandler>>> AfterNativeRecipesHandlers = [];
 
     private static readonly Dictionary<Identifier, Tip> registeredTips = [];
 
@@ -21,19 +21,21 @@ public static class LApi
     /// <summary>
     /// Use only as a last resort!
     /// </summary>
-    public static void AddHandler(Identifier PartId, Identifier HandlerId, AfterNativeRecipesHandler handler)
+    public static void AddHandler(Identifier partId, Identifier handlerId, AfterNativeRecipesHandler handler, bool insertBeginning = false)
     {
         ArgumentNullException.ThrowIfNull(handler);
-        if (!AfterNativeRecipesHandlers.TryGetValue(PartId, out Dictionary<Identifier, AfterNativeRecipesHandler> partHandlers))
+        if (!AfterNativeRecipesHandlers.TryGetValue(partId, out List<Tuple<Identifier, AfterNativeRecipesHandler>> partHandlers))
         {
             partHandlers = [];
-            AfterNativeRecipesHandlers.Add(PartId, partHandlers);
+            AfterNativeRecipesHandlers.Add(partId, partHandlers);
         }
-        if (partHandlers.ContainsKey(HandlerId))
+        if (partHandlers.Any(item => item.Item1 == handlerId))
         {
-            throw new Exception($"We already have a handler for \"{PartId}\" named \"{HandlerId}.");
+            throw new Exception($"We already have a handler for \"{partId}\" named \"{handlerId}.");
         }
-        partHandlers.Add(HandlerId, handler);
+        partHandlers = [.. insertBeginning
+            ? partHandlers.Prepend(new(handlerId, handler))
+            : partHandlers.Append(new(handlerId, handler))];
     }
 
     /// <summary>
